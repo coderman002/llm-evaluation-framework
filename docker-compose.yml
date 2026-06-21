@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: llm-evaluation-framework
+    ports:
+      - "8502:8501" # Runs on port 8502 since 8501 is occupied by the assistant
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+
+  tests:
+    build: .
+    container_name: llm-evaluation-framework-tests
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+    command: ["sh", "-c", "pip install -r requirements-dev.txt && pytest tests/ -v"]
